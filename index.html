@@ -87,15 +87,20 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 .opt.sel{border-color:var(--acc);background:#1d4c5b}
 @media(min-width:901px){.res{position:sticky;top:64px;min-height:0!important}}
 .qb+.qb{margin-top:22px;padding-top:18px;border-top:1px solid #1f4b59}
-.qb.past .q{font-size:16px;margin-bottom:8px}
+.qb .q{margin-bottom:10px}.qb.past .q{font-size:16px}
 .qb.past .q .qn{font-size:13px}
 .pick{display:inline-block;margin-left:8px;color:var(--acc);font-size:15px}
 .pick::before{content:'→ '}
-.mini{display:flex;flex-wrap:wrap;gap:8px}
-.mo{background:#13414f;border:2px solid transparent;border-radius:10px;padding:3px;cursor:pointer;line-height:0;opacity:.55}
-.mo:hover{opacity:1}
-.mo.sel{border-color:var(--acc);opacity:1}
-.mo svg{background:#0a2c38;border-radius:7px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.mo{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:#13414f;border:2px solid transparent;border-radius:10px;padding:5px 4px 7px;cursor:pointer;color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-align:center}
+.mo svg{background:#0a2c38;border-radius:7px;width:100%;max-width:84px;height:auto}
+.mo:hover{border-color:#ff5a3699}
+.mo.sel{border-color:var(--acc);background:#1d4c5b}
+.qb.past .mo:not(.sel){opacity:.5}
+.qb.past .mo:not(.sel):hover{opacity:1}
+.mo[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:220px;background:#fff;color:#14232a;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:3;pointer-events:none}
+.mo[data-tip]:hover::before{content:'';position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff;z-index:3}
+@media (hover:none){.mo[data-tip]:hover::after,.mo[data-tip]:hover::before{display:none}}
 .qb.past+.qb{margin-top:14px;padding-top:14px}
 .q{font:700 clamp(20px,2.4vw,24px)/1.35 "Zen Kaku Gothic New",sans-serif;color:#fff;margin:0 0 14px}
 .opts{display:grid;gap:10px}
@@ -460,10 +465,8 @@ let path=['q1'];
 const fmt=v=>String(v);
 let fin=null;
 function ask(){
-  $('flow').innerHTML=path.map((k,j)=>{const q=Q[k],sel=j<path.length-1?path[j+1]:fin,last=j===path.length-1;
-    if(!last){const so=q.o.find(o=>o[2]===sel);
-      return `<div class="qb past"><p class="q"><span class="qn">Q${j+1}</span>${q.q}<span class="pick">${so?so[0]:''}</span></p><div class="mini">${q.o.map(o=>`<button class="mo${o[2]===sel?' sel':''}" data-lv="${j}" data-go="${o[2]}" title="${o[0]}" aria-label="${o[0]}">${svgI(o[2],60)}</button>`).join('')}</div></div>`}
-    return `<div class="qb"><p class="q"><span class="qn">Q${j+1}</span>${q.q}</p><div class="opts">${q.o.map(o=>`<button class="opt${o[2]===sel?' sel':''}" data-lv="${j}" data-go="${o[2]}">${svgI(o[2])}<b>${o[0]}</b><small>${o[1]}</small><i>${o[2]===sel?'✓':'→'}</i></button>`).join('')}</div></div>`}).join('');
+  $('flow').innerHTML=path.map((k,j)=>{const q=Q[k],sel=j<path.length-1?path[j+1]:fin,last=j===path.length-1,so=q.o.find(o=>o[2]===sel);
+    return `<div class="qb${last?' cur':' past'}"><p class="q"><span class="qn">Q${j+1}</span>${q.q}${so?`<span class="pick">${so[0]}</span>`:''}</p><div class="mini">${q.o.map(o=>`<button class="mo${o[2]===sel?' sel':''}" data-lv="${j}" data-go="${o[2]}" data-tip="${o[1]}" aria-label="${o[0]}：${o[1]}">${svgI(o[2],76)}<span>${o[0]}</span></button>`).join('')}</div></div>`}).join('');
 }
 $('flow').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go,lv=+b.dataset.lv;
   path=path.slice(0,lv+1);
