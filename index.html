@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>表面粗さの決め方</title>
-<meta name="claude:search" content="機械設計者向けに、図面に指定する表面粗さ（Ra）を決めるための早見ツール。面の使い方についての3つの質問に答えるか、用途の一覧から選ぶと、推奨Ra、加工方法、コストの目安、図示記号が表示される。Raの段階ごとの見た目と用途を並べたものさしと、Ra・Rz・旧JIS記号・N等級・マイクロインチの換算表つき。図面への記載方法のページでは、すべての面に指示が必要かという考え方と一括指示の書き方、JIS B 0031の記号の種類、記入位置、筋目方向、上限・下限、旧規格の読み方、よくある間違いを図で説明する。">
+<meta name="claude:search" content="機械設計者向けに、図面に指定する表面粗さ（Ra）を決めるための早見ツール。面の使い方についての3つの質問に答えるか、用途の一覧から選ぶと、推奨Ra、加工方法、コストの目安、図示記号が表示される。Raの段階ごとの見た目と用途を並べたものさし、旋削・研削・ホーニング・ラッピングなど加工方法ごとの説明と得られるRaの目安、Ra・Rz・旧JIS記号・N等級・マイクロインチの換算表つき。図面への記載方法のページでは、すべての面に指示が必要かという考え方と一括指示の書き方、JIS B 0031の記号の種類、記入位置、筋目方向、上限・下限、旧規格の読み方、よくある間違いを図で説明する。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -150,7 +150,7 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 .nav a{color:#bcd6dd;text-decoration:none;padding:12px 14px;border-radius:8px;white-space:nowrap;font-weight:700;font-size:15px}
 .nav a.on{color:#fff;background:#13414f;box-shadow:inset 0 -3px 0 var(--acc)}
 </style>
-<nav class="nav"><div class="wrap"><b>表面粗さの決め方</b><a href="#" id="nMain" class="on">粗さを決める</a><a href="#drawing" id="nDraw">図面への記載方法</a></div></nav>
+<nav class="nav"><div class="wrap"><b>表面粗さの決め方</b><a href="#" id="nMain" class="on">粗さを決める</a><a href="#process" id="nProc">加工方法</a><a href="#drawing" id="nDraw">図面への記載方法</a></div></nav>
 <div id="vMain">
 <header class="hero">
 <div class="wrap">
@@ -204,7 +204,7 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 <section class="scale">
 <div class="wrap">
 <h2>粗さのものさし</h2>
-<p class="sub">左ほどなめらか。細かくするほど削ったあとに研削などの工程が増え、コストが上がります（¥の数は相対的な目安）。</p>
+<p class="sub">左ほどなめらか。細かくするほど削ったあとに研削などの工程が増え、コストが上がります（¥の数は相対的な目安）。工程の名前を押すと、「加工方法」のページで説明が見られます。</p>
 <div class="lad" id="lad"></div>
 <div class="zones">
 <div style="grid-column:1/3;background:#5b3fa0">ゲージ・精密しゅう動</div>
@@ -233,6 +233,57 @@ footer{padding:22px 0;color:var(--mute);font-size:14px}
 <p class="sub">古い図面や海外の図面を読むときに。</p>
 <div class="scroll"><table><thead><tr><th>Ra（µm）</th><th>Rz の目安（µm）</th><th>旧JIS記号</th><th>ISO N 等級</th><th>Ra（µin）</th></tr></thead><tbody id="tb"></tbody></table></div>
 <small>Ra と Rz・旧記号の対応は厳密な換算ではなく、便宜上の目安です。推奨値は一般的な設計の目安で、シール・軸受などはメーカーの推奨値や社内基準、JIS（JIS B 0601、B 0031、B 2401 など）を優先してください。</small>
+</div>
+</section>
+</div>
+<div id="vProc" hidden>
+<header class="dh">
+<div class="wrap">
+<h1>加工方法のちがい</h1>
+<p class="lead">細かい面ほど、削ったあとに研削・ホーニング・ラップなどの工程を重ねて仕上げるので、時間と費用がかかります。それぞれの加工で得られる Ra の目安を並べました。棒を押すと、下の説明に移ります。</p>
+<div class="pbar" id="pbar"></div>
+</div>
+</header>
+<style>
+.procs{padding:44px 0}
+.pbar{margin-top:22px;background:var(--steel2);border-radius:14px;padding:16px 18px 12px}
+.pbar .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center;width:100%;background:none;border:0;padding:3px 0;cursor:pointer;color:#eef6f8;text-align:left;min-height:32px}
+.pbar .row span{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar .row:hover span{color:var(--acc)}
+.pbar .tr{position:relative;height:16px;background:#13414f;border-radius:4px}
+.pbar .tr i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:4px}
+.pbar .row:hover .tr i{background:#ff7c5e}
+.pbar .ax{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;margin-top:6px;font-size:13px;color:#9fc0c8}
+.pbar .ax div{position:relative;height:34px}
+.pbar .ax b{position:absolute;top:0;transform:translateX(-50%);font-weight:500;white-space:nowrap}
+.pbar .ax small{position:absolute;top:17px;font-size:13px}
+@media(max-width:600px){.pbar{padding:12px}.pbar .row,.pbar .ax{grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:8px}.pbar .row span{font-size:13px}.pbar .ax b:nth-child(even){display:none}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pc{background:var(--card);border:2px solid transparent;border-radius:12px;padding:10px 10px 14px;scroll-margin-top:72px}
+.pc.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,55%{border-color:var(--acc);background:var(--acc2)}100%{border-color:transparent}}
+.pc svg{display:block;width:100%;height:auto;background:#0f3b4a;border-radius:8px}
+.pc .ph{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:10px 4px 0}
+.pc h3{font-size:20px}
+.pc .pr{background:var(--acc2);color:light-dark(#b3361b,#ffb39f);border-radius:6px;padding:1px 8px;font-weight:700;font-size:14px;white-space:nowrap}
+.pc .aka{display:block;margin:2px 4px 0;font-size:13px;color:var(--mute)}
+.pc dl{margin:8px 4px 0;font-size:14px;line-height:1.6}
+.pc dt{font-size:12px;font-weight:700;color:var(--mute);margin-top:8px}
+.pc dd{margin:0}
+.procs small.note{display:block;color:var(--mute);font-size:14px;margin-top:16px;max-width:80ch}
+.pk{font:inherit;color:inherit;background:#fff;border:1px solid #d4dde0;border-radius:6px;padding:1px 7px;cursor:pointer;text-decoration:underline dotted #9fb4bb;text-underline-offset:3px}
+.pk:hover{border-color:var(--acc);color:#b3361b}
+.flow.mini2 .pk{background:var(--bg);border-color:var(--line);padding:0 5px}
+.flow.mini2 .pk:hover{border-color:var(--acc)}
+.a-osc{animation:osc .5s ease-in-out infinite}
+@keyframes osc{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+</style>
+<section class="procs">
+<div class="wrap">
+<h2>加工方法ごとの説明</h2>
+<p class="sub">粗い順に並べています。図のオレンジの線が、その加工で仕上がる面です。</p>
+<div class="pgrid" id="pgrid"></div>
+<small class="note">Ra の幅は一般的な目安です。材料・機械・工具・条件によって変わるので、厳しい面は加工先に確認してください。</small>
 </div>
 </section>
 </div>
@@ -406,10 +457,26 @@ const G=[
 {ra:12.5,st:['荒削り'],proc:'荒加工・ドリル',use:'通し穴、触れない加工面',c:1,old:'▽',n:'N10'},
 {ra:25,st:['荒削り・切断'],proc:'荒加工・切断',use:'切断面、溶接の開先',c:1,old:'▽',n:'N11'},
 {ra:50,st:['なし（鋳肌のまま）'],proc:'鋳造・鍛造のまま',use:'加工しない黒皮面',c:0,old:'～',n:'N12'}];
+/* 工程の名前 → 加工方法のカード */
+const PK={'なし（鋳肌のまま）':'raw','荒削り・切断':'cut','荒削り':'rough','削る':'turn','削る（仕上げ）':'fin','仕上げ削り':'fin','研削':'grind','精密研削':'pgrind','ホーニング':'hone','ラップ':'lap'};
+/* 加工方法（粗い順） */
+const PR=[
+ {k:'raw',lo:25,hi:100,t:'鋳肌・鍛造肌のまま',aka:'黒皮（くろかわ）とも',ra:'Ra 25〜50 以上',how:'型に溶けた金属を流し込んだ（鋳造）、または熱してたたいて形にした（鍛造）ままの表面。削らずに残します。',use:'他の部品と触れない外側の面。',note:'加工費はかからない。ただし寸法のばらつきが大きく、砂や酸化皮膜が残るので、当たる面やはめあいには使えません。'},
+ {k:'cut',lo:6.3,hi:50,t:'切断',aka:'のこ切断・ガス切断・レーザー切断など',ra:'Ra 6.3〜50',how:'材料を必要な長さや形に切り離す。切り方で面の粗さが大きく変わり、のこやレーザーは比較的なめらか、ガス切断は粗くなります。',use:'溶接の開先、触れない端面。',note:'ガス切断などの熱を使う切り方は、切り口が硬くなり、あとで削りにくくなることがあります。'},
+ {k:'drill',lo:6.3,hi:12.5,t:'ドリル（穴あけ）',aka:'きりもみ',ra:'Ra 6.3〜12.5',how:'先のとがった刃物を回しながら押し込んで、穴をあける。内面にはらせん状の筋が残ります。',use:'ボルトの通し穴、ねじの下穴。',note:'穴の内面をなめらかにしたい・寸法をそろえたいときは、リーマやボーリングで仕上げます（Ra 1.6〜3.2 程度）。'},
+ {k:'rough',lo:12.5,hi:25,t:'荒削り',aka:'荒加工',ra:'Ra 12.5〜25',how:'旋盤やフライス盤で、深く切り込み、刃物を速く送って一気に形を出す。刃物の跡が深い筋として残ります。',use:'触れない加工面。あとで仕上げる面の下ごしらえ。',note:'削る量が多くても時間が短く、削る加工の中ではいちばん安い。'},
+ {k:'turn',lo:3.2,hi:6.3,t:'削る（旋削・フライス）',aka:'切削加工',ra:'Ra 3.2〜6.3',how:'旋盤（材料を回して刃物を当てる）やフライス盤（刃物を回して材料に当てる）で削る、もっとも一般的な加工。刃物を送った間隔が、そのまま筋目の間隔になります。',use:'部品どうしが当たる面、ボルト座面、一般の加工面。',note:'標準的な費用の基準になる加工。ここより細かくするかどうかが、コストの分かれ目です。'},
+ {k:'fin',lo:0.8,hi:3.2,t:'仕上げ削り',aka:'精密旋削・仕上げフライス',ra:'Ra 1.6〜3.2（条件しだいで 0.8）',how:'荒削りのあと、切り込みを浅く、送りを小さくして、先の丸い刃物でもう一度削る。筋目の山が低く、細かくなります。',use:'はめあい、位置決め面、Oリングの固定面。',note:'送りを小さくする分だけ時間が延びます。仕上がりは機械と刃物の状態に左右されます。'},
+ {k:'grind',lo:0.4,hi:1.6,t:'研削',aka:'円筒研削・平面研削',ra:'Ra 0.4〜1.6',how:'高速で回る砥石（硬くて細かい粒を固めたもの）を当てて、表面をごく薄く削り取る。削りのあとに、研削盤で仕上げる工程です。',use:'転がり軸受をはめる軸、すべり軸受の軸、焼入れした部品。',note:'研削盤への段取り替えが加わるので、ここからコストが上がります。焼入れして硬くなった面は、刃物では削りにくく研削で仕上げます。'},
+ {k:'pgrind',lo:0.1,hi:0.4,t:'精密研削',aka:'仕上げ研削',ra:'Ra 0.1〜0.4',how:'粒の細かい砥石で、切り込みを数 µm 単位まで小さくし、最後は火花が出なくなるまで砥石を当て続けて（スパークアウト）仕上げる。',use:'Oリングがこすれる面、オイルシールのリップが当たる軸、精密な軸。',note:'時間がかかり、機械の精度や温度の管理も必要。オイルシールの面は、らせん状の筋目が残らないよう、砥石を送らずに押し当てるプランジ研削が一般的です。'},
+ {k:'hone',lo:0.1,hi:0.8,t:'ホーニング',aka:'穴の内面の仕上げ',ra:'Ra 0.1〜0.8',how:'細長い砥石を周りに付けた工具を、穴の中で回しながら往復させる。内面に網目状の筋目（クロスハッチ）が残り、そこに油がたまります。',use:'油圧シリンダの内面、エンジンのシリンダ、精密な穴。',note:'穴の内面専用の加工。専用の機械と工具が必要で、穴の寸法と形（真円度・円筒度）も同時に整えられます。'},
+ {k:'sf',lo:0.025,hi:0.2,t:'超仕上げ',aka:'スーパーフィニッシュ',ra:'Ra 0.025〜0.2',how:'回る材料に、粒のとても細かい砥石を軽く押し当て、小刻みに振動させる。研削で残った細かい山を取り除きます。',use:'転がり軸受の転動面、精密な軸。',note:'研削のあとにさらに加わる工程なので、費用は高い。削る量はごくわずかで、寸法はほとんど変わりません。'},
+ {k:'lap',lo:0.025,hi:0.2,t:'ラップ（ラッピング）',aka:'ラップ仕上げ',ra:'Ra 0.025〜0.2',how:'平らな定盤（ラップ）と部品の間に細かい砥粒（ラップ剤）をはさみ、こすり合わせて少しずつ削る。鏡のような面と、とても高い平面度が得られます。',use:'ゲージ、測定の基準面、メカニカルシールのしゅう動面。',note:'削れる量がごくわずかで時間がかかるため、もっとも高価。前の工程で寸法をほぼ出しておく必要があります。'}
+];
 const CW=['とても安い','安い','標準','やや高い','高い','とても高い'];
 function costH(g,mini){
   const c=g.c||0,yen=c?'¥'.repeat(c):'—';
-  const flow=(g.st||[]).map(t=>`<span>${t}</span>`).join('<i>→</i>');
+  const flow=(g.st||[]).map(t=>PK[t]?`<button type="button" class="pk" data-p="${PK[t]}" title="「${t}」の説明を見る">${t}</button>`:`<span>${t}</span>`).join('<i>→</i>');
   return `<div class="yen${mini?' mini2':''}"><b>${yen}${c&&!mini?`<em>${'¥'.repeat(5-c)}</em>`:''}</b><strong>${CW[c]}</strong></div><div class="flow${mini?' mini2':''}">${flow}</div>`;
 }
 const RZ={.1:.4,.2:.8,.4:1.6,.8:3.2,1.6:6.3,3.2:12.5,6.3:25,12.5:50,25:100,50:200};
@@ -535,7 +602,53 @@ function tile(cv,i){
   const gl=Math.max(0,.7-t*1.1);if(gl>0){const g2=x.createLinearGradient(w*.2,0,w*.8,h);g2.addColorStop(0,'rgba(255,255,255,0)');g2.addColorStop(.5,`rgba(255,255,255,${gl})`);g2.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g2;x.fillRect(0,0,w,h)}
 }
 document.querySelectorAll('.st canvas').forEach((c,i)=>tile(c,i));
-$('lad').addEventListener('click',e=>{const s=e.target.closest('.st');if(!s)return;const ra=+s.dataset.ra;const k=Object.keys(U).find(k=>U[k].ra===ra);if(k){show(k);$('res').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('lad').addEventListener('click',e=>{if(e.target.closest('[data-p]'))return;const s=e.target.closest('.st');if(!s)return;const ra=+s.dataset.ra;const k=Object.keys(U).find(k=>U[k].ra===ra);if(k){show(k);$('res').scrollIntoView({behavior:'smooth',block:'center'})}});
+/* 加工方法のちがい：図（160×100、オレンジ線＝仕上がる面） */
+{const TL='#e8c15a',GR='#b9c4c8',SP='#ffd27a',BK='#5c6a70';
+ const tx=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="9" fill="${T}" text-anchor="${a||'middle'}" font-family="Noto Sans JP,sans-serif">${t}</text>`;
+ const spk=(x,y,d)=>mv('a-tw'+(d?' '+d:''),`<circle cx="${x}" cy="${y}" r="2" fill="${SP}"/>`);
+ const down=(x,y1,y2)=>`<path d="M${x},${y1} V${y2} M${x-4},${y2-5} L${x},${y2} L${x+4},${y2-5}" stroke="${T}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ /* 削る系：左が削った面（筋目）、右が削る前の面 */
+ const cutF=(amp,step,cap)=>{const y=52,xt=96,p=[];for(let x=xt,i=0;x>10;x-=step/2,i++)p.push([x,i%2?y:y+amp]);p.push([10,y+amp/2]);p.reverse();
+  const d='M'+p.map(q=>q.join(',')).join(' L');
+  return `<path d="${d} L${xt},${y-8} H150 V86 H10 Z" fill="${P}"/><path class="al" pathLength="1" d="${d}" stroke="${A}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`+
+   r(xt-6,8,20,26,'#9fb0b6')+`<polygon points="${xt},${y+amp} ${xt-8},${y-18} ${xt+14},${y-18}" fill="${TL}"/>`+
+   mv('a-tw',`<path d="M${xt+6},${y-12} q10,-8 15,-1 q3,7 -6,7" stroke="${SP}" stroke-width="2" fill="none"/>`)+
+   arr(xt+22,xt+50,20)+tx(xt+36,12,'送り')+tx(80,97,cap)};
+ const wheel=(fine)=>r(10,58,140,28,P)+ln(10,58,150,58)+
+  mv('a-spin',`<circle cx="80" cy="32" r="22" fill="${GR}" stroke="#8e9ba0" stroke-width="${fine?3:5}" stroke-dasharray="${fine?'1 1.2':'2.5 2'}"/>`)+`<circle cx="80" cy="32" r="6" fill="${O}"/>`+tx(118,18,'砥石');
+ const FIG={
+  raw:`<path d="M14,52 Q24,44 34,50 T54,47 T76,52 T98,45 T120,50 T146,46 V86 H14 Z" fill="${BK}"/>`+[[30,64],[52,72],[78,60],[104,76],[124,62],[40,80],[92,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#3d474c"/>`).join('')+
+   `<path class="al" pathLength="1" d="M14,52 Q24,44 34,50 T54,47 T76,52 T98,45 T120,50 T146,46" stroke="${A}" stroke-width="2.5" fill="none"/>`+tx(80,97,'削らずにそのまま'),
+  cut:r(10,44,84,30,P)+r(100,44,50,30,P)+ln(94,56,94,74)+ln(100,56,100,74)+
+   mv('a-spin',`<circle cx="97" cy="34" r="22" fill="#c9d6db" stroke="#c9d6db" stroke-width="4" stroke-dasharray="3 3"/>`)+`<circle cx="97" cy="34" r="5" fill="${O}"/>`+
+   spk(108,80)+spk(116,86,'d2')+spk(102,88,'d3')+tx(40,97,'切り口'),
+  drill:r(14,50,52,36,P)+r(94,50,52,36,P)+ln(66,50,66,86)+ln(94,50,94,86)+
+   mv('a-drop',r(72,6,16,22,'#9fb0b6')+`<polygon points="68,28 92,28 92,74 80,84 68,74" fill="${TL}"/><path d="M68,36 L92,28 M68,48 L92,40 M68,60 L92,52 M68,72 L92,64" stroke="#0f3b4a" stroke-width="1.5"/>`)+tx(30,44,'穴の内面','start'),
+  rough:cutF(8,18,'深く切り込み、速く送る'),
+  turn:cutF(4,10,'ふつうの切り込みと送り'),
+  fin:cutF(1.6,5,'浅く切り込み、送りを小さく'),
+  grind:wheel()+spk(108,52)+spk(118,46,'d2')+spk(126,54,'d3')+tx(80,97,'砥石で薄く削る'),
+  pgrind:wheel(1)+spk(106,52,'d2')+tx(80,97,'切り込みは数 µm'),
+  hone:r(10,12,140,18,O)+r(10,70,140,18,O)+ln(10,30,150,30)+ln(10,70,150,70)+
+   mv('a-pis',r(0,46,46,8,'#9fb0b6')+r(40,38,50,24,'#9fb0b6')+r(40,32,50,6,TL)+r(40,62,50,6,TL))+
+   `<clipPath id="cpH"><rect x="104" y="38" width="40" height="24" rx="3"/></clipPath><rect x="104" y="38" width="40" height="24" rx="3" fill="${P}"/><g clip-path="url(#cpH)"><path d="${[...Array(9)].map((_,i)=>`M${96+i*7},62 L${110+i*7},38 M${96+i*7},38 L${110+i*7},62`).join(' ')}" stroke="${O}" stroke-width="1.2"/></g>`+
+   tx(124,8,'内面の網目')+tx(56,98,'回しながら往復'),
+  sf:r(10,46,140,30,P)+`<clipPath id="cpS"><rect x="10" y="46" width="140" height="30"/></clipPath><g clip-path="url(#cpS)">`+mv('a-shaft',`<path d="${[...Array(14)].map((_,i)=>`M${-2+i*12},48 V74`).join(' ')}" stroke="#9fc0c8" stroke-width="1.5"/>`)+'</g>'+ln(10,46,150,46)+
+   mv('a-osc',`<rect x="62" y="24" width="36" height="22" rx="2" fill="${GR}" stroke="#8e9ba0" stroke-width="2" stroke-dasharray="1 1.2"/>`)+down(80,2,20)+tx(80,94,'押し当てて小刻みに振動'),
+  lap:r(6,62,148,22,'#8e9ba0')+`<text x="12" y="78" font-size="9" fill="#0f3b4a" font-family="Noto Sans JP,sans-serif">ラップ定盤</text>`+
+   [14,26,38,52,66,80,94,108,122,136,148].map((x,i)=>`<circle cx="${x}" cy="${59+(i%2)}" r="1.3" fill="${SP}"/>`).join('')+
+   mv('a-slide',r(50,30,60,26,P)+ln(50,56,110,56)+down(80,6,26))+tx(152,52,'ラップ剤','end')+arr(36,124,94,true)
+ };
+ $('pgrid').innerHTML=PR.map(p=>`<article class="pc" id="p-${p.k}"><svg viewBox="0 0 160 100" aria-hidden="true">${FIG[p.k]}</svg><div class="ph"><h3>${p.t}</h3><span class="pr">${p.ra}</span></div><span class="aka">${p.aka}</span><dl><dt>どんな加工</dt><dd>${p.how}</dd><dt>使う面</dt><dd>${p.use}</dd><dt>コスト・注意</dt><dd>${p.note}</dd></dl></article>`).join('');
+}
+/* 加工方法のページ：Ra の幅の棒（左ほどなめらか、対数目盛） */
+{const a=Math.log(.02),b=Math.log(100),x=v=>((Math.log(v)-a)/(b-a)*100).toFixed(1);
+ $('pbar').innerHTML=PR.map(p=>`<button type="button" class="row" data-p="${p.k}" aria-label="${p.t}：${p.ra}"><span>${p.t.replace(/（.*）/,'')}</span><div class="tr"><i style="left:${x(p.lo)}%;width:${x(p.hi)-x(p.lo)}%"></i></div></button>`).join('')+
+  `<div class="ax"><span>Ra（µm）</span><div>${[.025,.1,.4,1.6,6.3,25,100].map(v=>`<b style="left:${x(v)}%">${v}</b>`).join('')}<small style="left:0">← なめらか</small><small style="right:0">粗い →</small></div></div>`;}
+/* 工程の名前・棒を押すと、加工方法のページの該当カードへ */
+function jump(k){const c=$('p-'+k);if(!c)return;c.scrollIntoView({block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const h='#process-'+b.dataset.p;if(location.hash===h)jump(b.dataset.p);else location.hash=h});
 /* 換算表 */
 const AL=[{ra:.025,n:'N1',old:'▽▽▽▽'},{ra:.05,n:'N2',old:'▽▽▽▽'},...G];
 const RZ2={.025:.1,.05:.2,...RZ};
@@ -623,7 +736,7 @@ const tag=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="11" fill="#ff5a36"/><text x="
  g+=`<text x="40" y="350" font-size="16" fill="#55666d" font-family="Noto Sans JP,sans-serif">表題欄の近く：指示のない面はすべて Ra 6.3</text>`;
  $('dEx').innerHTML=g;}
 
-function route(){const d=location.hash==='#drawing';$('vMain').hidden=d;$('vDraw').hidden=!d;$('nMain').classList.toggle('on',!d);$('nDraw').classList.toggle('on',d);scrollTo(0,0)}
+function route(){const h=location.hash,d=h==='#drawing',p=h.startsWith('#process');$('vMain').hidden=d||p;$('vProc').hidden=!p;$('vDraw').hidden=!d;$('nMain').classList.toggle('on',!d&&!p);$('nProc').classList.toggle('on',p);$('nDraw').classList.toggle('on',d);scrollTo(0,0);if(h.startsWith('#process-'))jump(h.slice(9))}
 addEventListener('hashchange',route);route();
 ask();
 }
