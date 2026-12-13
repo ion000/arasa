@@ -130,6 +130,16 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 .sym{display:flex;align-items:center;gap:14px;margin-top:14px;background:#f1f4f5;border-radius:10px;padding:10px 12px}
 .sym svg{width:150px;height:70px;flex:none}
 .sym small{color:#55666d;font-size:13px}
+.yen{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.yen b{font:900 20px "Zen Kaku Gothic New",sans-serif;color:var(--acc);letter-spacing:1px}
+.yen b em{font-style:normal;color:#d4dde0}
+.yen strong{font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:13px}
+.flow span{background:#fff;border:1px solid #d4dde0;border-radius:6px;padding:1px 7px}
+.flow i{font-style:normal;color:#55666d}
+.yen.mini2{flex-direction:column;align-items:flex-start;gap:0;margin-top:8px}.yen.mini2 b{font-size:15px}.yen.mini2 strong{font-size:13px;color:var(--mute)}
+.flow.mini2{font-size:12px}.flow.mini2 span{background:var(--bg);border-color:var(--line);padding:0 5px}
+.flow.mini2 i{color:var(--mute)}
 .tip{margin-top:14px;border-left:4px solid var(--acc);padding:6px 12px;background:#fff6f3;font-size:15px}
 .empty{display:grid;place-items:center;text-align:center;color:#55666d;min-height:320px}
 </style>
@@ -194,7 +204,7 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 <section class="scale">
 <div class="wrap">
 <h2>粗さのものさし</h2>
-<p class="sub">左ほどなめらか。細かくするほど加工の工程が増え、コストが上がります（コストは相対的な目安）。</p>
+<p class="sub">左ほどなめらか。細かくするほど削ったあとに研削などの工程が増え、コストが上がります（¥の数は相対的な目安）。</p>
 <div class="lad" id="lad"></div>
 <div class="zones">
 <div style="grid-column:1/3;background:#5b3fa0">ゲージ・精密しゅう動</div>
@@ -386,16 +396,22 @@ footer{padding:22px 0;color:var(--mute);font-size:14px}
 const $=id=>document.getElementById(id);
 /* 粗さの段階 */
 const G=[
-{ra:.1,proc:'ラッピング・超仕上げ',use:'ゲージ、精密な転動面',c:5,old:'▽▽▽▽',n:'N3'},
-{ra:.2,proc:'ホーニング・精密研削',use:'シリンダ内面、精密しゅう動',c:5,old:'▽▽▽▽',n:'N4'},
-{ra:.4,proc:'精密研削',use:'Oリング運動面、オイルシール',c:4,old:'▽▽▽',n:'N5'},
-{ra:.8,proc:'研削',use:'すべり軸受、軸受をはめる軸',c:4,old:'▽▽▽',n:'N6'},
-{ra:1.6,proc:'精密旋削・フライス・研削',use:'はめあい、Oリング固定面',c:3,old:'▽▽▽',n:'N7'},
-{ra:3.2,proc:'旋削・フライス（仕上げ）',use:'位置決め面、ガスケット面',c:2,old:'▽▽',n:'N8'},
-{ra:6.3,proc:'旋削・フライス',use:'当たり面、ボルト座面',c:2,old:'▽▽',n:'N9'},
-{ra:12.5,proc:'荒加工・ドリル',use:'通し穴、触れない加工面',c:1,old:'▽',n:'N10'},
-{ra:25,proc:'荒加工・切断',use:'切断面、溶接の開先',c:1,old:'▽',n:'N11'},
-{ra:50,proc:'鋳造・鍛造のまま',use:'加工しない黒皮面',c:0,old:'～',n:'N12'}];
+{ra:.1,st:['削る','研削','ラップ'],proc:'ラッピング・超仕上げ',use:'ゲージ、精密な転動面',c:5,old:'▽▽▽▽',n:'N3'},
+{ra:.2,st:['削る','研削','ホーニング'],proc:'ホーニング・精密研削',use:'シリンダ内面、精密しゅう動',c:5,old:'▽▽▽▽',n:'N4'},
+{ra:.4,st:['削る','研削','精密研削'],proc:'精密研削',use:'Oリング運動面、オイルシール',c:4,old:'▽▽▽',n:'N5'},
+{ra:.8,st:['削る','研削'],proc:'研削',use:'すべり軸受、軸受をはめる軸',c:4,old:'▽▽▽',n:'N6'},
+{ra:1.6,st:['削る','仕上げ削り'],proc:'精密旋削・フライス・研削',use:'はめあい、Oリング固定面',c:3,old:'▽▽▽',n:'N7'},
+{ra:3.2,st:['削る（仕上げ）'],proc:'旋削・フライス（仕上げ）',use:'位置決め面、ガスケット面',c:2,old:'▽▽',n:'N8'},
+{ra:6.3,st:['削る'],proc:'旋削・フライス',use:'当たり面、ボルト座面',c:2,old:'▽▽',n:'N9'},
+{ra:12.5,st:['荒削り'],proc:'荒加工・ドリル',use:'通し穴、触れない加工面',c:1,old:'▽',n:'N10'},
+{ra:25,st:['荒削り・切断'],proc:'荒加工・切断',use:'切断面、溶接の開先',c:1,old:'▽',n:'N11'},
+{ra:50,st:['なし（鋳肌のまま）'],proc:'鋳造・鍛造のまま',use:'加工しない黒皮面',c:0,old:'～',n:'N12'}];
+const CW=['とても安い','安い','標準','やや高い','高い','とても高い'];
+function costH(g,mini){
+  const c=g.c||0,yen=c?'¥'.repeat(c):'—';
+  const flow=(g.st||[]).map(t=>`<span>${t}</span>`).join('<i>→</i>');
+  return `<div class="yen${mini?' mini2':''}"><b>${yen}${c&&!mini?`<em>${'¥'.repeat(5-c)}</em>`:''}</b><strong>${CW[c]}</strong></div><div class="flow${mini?' mini2':''}">${flow}</div>`;
+}
 const RZ={.1:.4,.2:.8,.4:1.6,.8:3.2,1.6:6.3,3.2:12.5,6.3:25,12.5:50,25:100,50:200};
 const gi=ra=>G.findIndex(g=>g.ra===ra);
 /* 用途ごとの推奨 */
@@ -486,11 +502,11 @@ function symbol(u){
 function show(key){
   const u=U[key];if(!u)return;
   const g=G[gi(u.ra)]||{proc:'鋳造・鍛造のまま',c:0};
-  const cost=[0,1,2,3,4,5].slice(1).map(c=>`<i class="${c<=g.c?'on':''}"></i>`).join('');
+  const cost=costH(g);
   $('res').innerHTML=`<div class="hd">${svgI('='+key,104)}<div><div class="k">${u.cat}</div><h3>${u.t}</h3><small style="color:#55666d">オレンジ線の面</small></div></div>
   <div class="big"><b>Ra ${u.ra}</b><span>µm</span><span class="rng">目安 Ra ${u.lo}〜${u.hi}</span></div>
   <p>${u.why}</p>
-  <div class="g"><div><small>主な加工方法</small><p>${g.proc}</p></div><div><small>加工コスト（相対）</small><div class="cost">${cost}</div></div>
+  <div class="g"><div><small>主な加工方法</small><p>${g.proc}</p></div><div><small>加工コストの目安</small>${cost}</div>
   <div><small>凹凸の高さ Rz の目安</small><p>約 ${RZ[u.ra]||'—'} µm</p></div><div><small>旧JIS記号</small><p>${g.old||'—'}</p></div></div>
   <div class="sym">${symbol(u)}<small>図面への書き方の例（JIS B 0031）。${u.raw?'丸付きの記号は「除去加工をしない」。削る場合は Ra 25 を指示。':'三角に閉じた記号は「除去加工をする」面。'}</small></div>
   <div class="tip">${u.tip}</div>`;
@@ -505,7 +521,7 @@ $('ugrid').innerHTML=cats.map(c=>Object.entries(U).filter(([k,u])=>u.cat===c).ma
 $('ugrid').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;show(b.dataset.u);$('res').scrollIntoView({behavior:'smooth',block:'center'})});
 /* ものさし */
 const lad=G.slice(0,10);
-$('lad').innerHTML=lad.map(g=>`<div class="st" data-ra="${g.ra}"><canvas></canvas><b>Ra ${g.ra}</b><small>${g.proc}</small><small>${g.use}</small><div class="cost">${[1,2,3,4,5].map(c=>`<i class="${c<=g.c?'on':''}"></i>`).join('')}</div></div>`).join('');
+$('lad').innerHTML=lad.map(g=>`<div class="st" data-ra="${g.ra}"><canvas></canvas><b>Ra ${g.ra}</b><small>${g.proc}</small><small>${g.use}</small>${costH(g,1)}</div>`).join('');
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 function tile(cv,i){
   const w=160,h=160;cv.width=w;cv.height=h;const x=cv.getContext('2d'),g=lad[i],r=rng(31+i*7);
