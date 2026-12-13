@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>表面粗さの決め方</title>
-<meta name="claude:search" content="機械設計者向けに、図面に指定する表面粗さ（Ra）を決めるための早見ツール。面の使い方についての3つの質問に答えるか、用途の一覧から選ぶと、推奨Ra、加工方法、コストの目安、図示記号が表示される。Raの段階ごとの見た目と用途を並べたものさしと、Ra・Rz・旧JIS記号・N等級・マイクロインチの換算表つき。図面への記載方法のページでは、JIS B 0031の記号の種類、記入位置、筋目方向、上限・下限、旧規格の読み方、よくある間違いを図で説明する。">
+<meta name="claude:search" content="機械設計者向けに、図面に指定する表面粗さ（Ra）を決めるための早見ツール。面の使い方についての3つの質問に答えるか、用途の一覧から選ぶと、推奨Ra、加工方法、コストの目安、図示記号が表示される。Raの段階ごとの見た目と用途を並べたものさしと、Ra・Rz・旧JIS記号・N等級・マイクロインチの換算表つき。図面への記載方法のページでは、すべての面に指示が必要かという考え方と一括指示の書き方、JIS B 0031の記号の種類、記入位置、筋目方向、上限・下限、旧規格の読み方、よくある間違いを図で説明する。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -209,11 +209,34 @@ footer{padding:22px 0;color:var(--mute);font-size:14px}
 <li><b>記号は面に乗せる。</b>外形線か寸法補助線の上に、記号の V の先を当てます。届かないときは矢印付きの引出線で。</li>
 <li><b>下か右から読める向きで。</b>記号と文字は、図面の下側または右側から読める向きに書きます。</li>
 <li><b>パラメータ名と値をセットで。</b>「Ra 1.6」のように記号名を必ず書きます。数字だけは旧規格の書き方です。</li>
-<li><b>大部分の面は一括で。</b>多くの面が同じ粗さなら、表題欄の近くに「√Ra 6.3（√）」とまとめて書けます。</li>
+<li><b>全部の面に書かなくてよい。</b>機能に効く面だけ個別に書き、残りは表題欄の近くに「√Ra 6.3（√）」とまとめて一括で指示します。</li>
 </ol>
 </div>
 </div>
 </header>
+
+<section class="ds">
+<div class="wrap">
+<h2>すべての面に入れる必要はある？</h2>
+<p class="sub">いいえ。<strong>機能に効く面だけ個別に書き、残りは一括指示でまとめる</strong>のが基本です。</p>
+<div class="two">
+<div class="paper"><svg id="dAll" viewBox="0 0 520 300" role="img" aria-label="必要な面だけに記号を書き、残りを一括指示した図面の例"></svg></div>
+<div class="pos">
+<div><b>1</b><span><strong>機能に効く面を選ぶ</strong>：はめあい・シール・しゅう動・位置決めなど、粗さで性能が変わる面だけに個別の記号を書きます。</span></div>
+<div><b>2</b><span><strong>残りは一括指示</strong>：表題欄の近くに「指示のない面はこの粗さ」とまとめて書きます。1つずつ書くより図面が読みやすく、書き漏れも防げます。</span></div>
+<div><b>3</b><span><strong>削らない面を区別する</strong>：鋳物の黒皮のまま残す面は、丸付きの記号か一括指示で「除去加工をしない」と示します。</span></div>
+</div>
+</div>
+<h3 style="font-size:20px;margin:30px 0 12px">一括指示の書き方</h3>
+<div class="c3" id="dGen"></div>
+<h3 style="font-size:20px;margin:30px 0 12px">何も書かなかった面はどうなる？</h3>
+<div class="ng">
+<div><b>要求なし＝作り手まかせ</b>粗さの指示がない面は、どんな仕上げでも図面上は不合格にできません。困る面には必ず指示を。</div>
+<div><b>社内規格で決めている会社も多い</b>「指示のない機械加工面は Ra 12.5」などを社内規格や図面の注記で決めておくと、一括指示を毎回書く手間が減ります。</div>
+<div><b>書きすぎも問題</b>指示した面は検査の対象になります。細かい指示を増やすほど、加工と検査の手間・コストが上がります。</div>
+</div>
+</div>
+</section>
 
 <section class="ds">
 <div class="wrap">
@@ -470,6 +493,27 @@ document.querySelectorAll('svg[data-s]').forEach(s=>{s.innerHTML=`<line x1="10" 
   if(t==='p'){const r=rng(3);for(let q=0;q<60;q++)g+=`<circle cx="${(12+r()*76).toFixed(1)}" cy="${(12+r()*56).toFixed(1)}" r="1.6" fill="#55666d"/>`}
   return `<svg viewBox="0 0 100 86"><defs><clipPath id="cl${t}"><rect x="8" y="8" width="84" height="64"/></clipPath></defs><g clip-path="url(#cl${t})">${g}</g><line x1="4" y1="78" x2="96" y2="78" stroke="#ff5a36" stroke-width="3"/></svg>`};
  $('dLay').innerHTML=L.map(l=>`<div class="sc">${pic(l[2])}<h3><b>${l[0]}</b></h3><p>${l[1]}</p></div>`).join('');}
+/* すべての面に必要？：ブラケットの例 */
+{const k='#14232a';let g=`<rect width="520" height="300" fill="#fff"/>`;
+ g+=`<path d="M60,70 H330 V130 H260 V220 H60 Z" fill="#eef3f5" stroke="${k}" stroke-width="2.4"/>`;
+ g+=`<circle cx="120" cy="170" r="24" fill="#fff" stroke="${k}" stroke-width="2.2"/>`;
+ g+=`<line x1="120" y1="135" x2="120" y2="205" stroke="${k}" stroke-dasharray="14 3 3 3"/><line x1="85" y1="170" x2="155" y2="170" stroke="${k}" stroke-dasharray="14 3 3 3"/>`;
+ g+=SYM({x:200,y:70,s:24,t:'rem',a:'Ra 3.2'});
+ g+=`<path d="M137,187 L170,268 H200" fill="none" stroke="${k}" stroke-width="1.4"/><path d="M137,187 l-1,11 l9,-3z" fill="${k}"/>`+SYM({x:200,y:268,s:20,t:'rem',a:'Ra 1.6'});
+ g+=`<text x="300" y="196" font-size="14" fill="#55666d" font-family="Noto Sans JP,sans-serif">ほかの面は書かない</text>`;
+ g+=`<rect x="300" y="236" width="200" height="50" fill="none" stroke="#ff5a36" stroke-width="2" rx="4"/>`;
+ g+=SYM({x:316,y:278,s:18,t:'rem',a:'Ra 12.5',len:64})+`<text x="420" y="268" font-size="24" fill="${k}">(</text>`+SYM({x:446,y:276,s:13,t:'basic'})+`<text x="474" y="268" font-size="24" fill="${k}">)</text>`;
+ const tag=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="11" fill="#ff5a36"/><text x="${x}" y="${y+5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`;
+ g+=tag(186,46,'1')+tag(158,236,'1')+tag(286,252,'2');
+ g+=`<text x="20" y="294" font-size="14" fill="#55666d" font-family="Noto Sans JP,sans-serif">取付面と穴だけ個別に指示</text>`;
+ $('dAll').innerHTML=g;}
+{const k='#14232a',par=(x,y)=>`<text x="${x}" y="${y}" font-size="30" fill="${k}" font-family="Noto Sans JP,sans-serif">${'('}</text>`,cl=(x,y)=>`<text x="${x}" y="${y}" font-size="30" fill="${k}">)</text>`;
+ const G2=[
+  [SYM({x:24,y:90,s:20,t:'rem',a:'Ra 12.5',len:68})+par(130,78)+SYM({x:160,y:88,s:14,t:'basic'})+cl(186,78),'基本の形','指示のない面はすべて Ra 12.5。括弧の中の基本記号は「個別に指示した面がほかにある」という意味です。'],
+  [SYM({x:20,y:90,s:20,t:'rem',a:'Ra 12.5',len:66})+par(118,78)+SYM({x:146,y:88,s:12,t:'rem',a:'Ra 1.6',len:40})+SYM({x:146,y:116,s:12,t:'rem',a:'Ra 3.2',len:40})+cl(206,78),'例外を並べる形','個別に指示した粗さを括弧の中に並べる書き方。図面に出てくる粗さの種類がひと目でわかります。'],
+  [SYM({x:24,y:56,s:16,t:'rem',a:'x',len:20})+`<text x="78" y="44" font-size="20" fill="${k}">=</text>`+SYM({x:110,y:56,s:16,t:'rem',a:'Ra 1.6',len:52})+SYM({x:24,y:104,s:16,t:'rem',a:'y',len:20})+`<text x="78" y="92" font-size="20" fill="${k}">=</text>`+SYM({x:110,y:104,s:16,t:'rem',a:'Ra 3.2',len:52}),'文字で省略する形','記号を書く場所が狭いときは、図には「x」「y」だけ書き、表題欄の近くで意味を定義します。']
+ ];
+ $('dGen').innerHTML=G2.map(([s,t,d])=>`<div class="sc"><svg viewBox="0 0 220 130">${s}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');}
 /* 値の意味 */
 {const R=[[{a:'Ra 1.6'},'上限（16%ルール）','測った値のうち、1.6 を超えるものが16%以下なら合格。現行JISの標準の読み方。'],[{a:'Ra max 1.6'},'上限（最大値ルール）','測ったすべての値が 1.6 以下でないと不合格。厳しい面に使う。'],[{a:'U Ra 3.2',b:'L Ra 0.8'},'上限と下限','0.8〜3.2 の間に入れたいとき。油を保持したいしゅう動面など、細かすぎても困る面に。']];
  $('dRules').innerHTML=R.map(([o,t,d])=>`<div><svg viewBox="0 0 200 92">${SYM(Object.assign({x:42,y:84,s:30,t:'rem',len:110},o))}</svg><span><strong>${t}</strong><br><span style="color:var(--mute)">${d}</span></span></div>`).join('');}
