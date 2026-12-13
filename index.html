@@ -24,17 +24,17 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 <style>
 /* 図のアニメーション */
 .al{stroke-dasharray:1;stroke-dashoffset:1;animation:al 3.6s ease-out infinite}
-@keyframes al{0%,30%{stroke-dashoffset:1}50%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.0}}
+@keyframes al{0%,30%{stroke-dashoffset:1}50%,100%{stroke-dashoffset:0}}
 .a-drop{animation:drop 3.6s ease-out infinite}
-@keyframes drop{0%{transform:translateY(-12px);opacity:0}25%{transform:none;opacity:1}92%{opacity:1}100%{opacity:0}}
+@keyframes drop{0%{transform:translateY(-12px);opacity:0}25%,100%{transform:none;opacity:1}}
 .a-ins{animation:ins 3.6s ease-in-out infinite}
-@keyframes ins{0%{transform:translateX(-22px);opacity:.3}28%,92%{transform:none;opacity:1}100%{transform:translateX(-22px);opacity:.3}}
+@keyframes ins{0%{transform:translateX(-22px)}28%,100%{transform:none}}
 .a-ins2{animation:ins2 3.6s ease-in-out infinite}
-@keyframes ins2{0%{transform:translateX(26px)}28%,92%{transform:none}100%{transform:translateX(26px)}}
+@keyframes ins2{0%{transform:translateX(26px)}28%,100%{transform:none}}
 .a-corner{animation:corner 3.6s ease-out infinite}
-@keyframes corner{0%{transform:translate(14px,-10px);opacity:0}28%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes corner{0%{transform:translate(14px,-10px);opacity:0}28%,100%{transform:none;opacity:1}}
 .a-bolt{animation:bolt 3.6s ease-out infinite}
-@keyframes bolt{0%{transform:translateY(-16px);opacity:0}28%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes bolt{0%{transform:translateY(-16px);opacity:0}28%,100%{transform:none;opacity:1}}
 .a-slide{animation:slide 3s ease-in-out infinite}
 @keyframes slide{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
 .a-pis{animation:pis 2.4s ease-in-out infinite}
@@ -51,13 +51,13 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 /* 図面ページ */
 .seq{opacity:0;animation:seq 8s ease-out infinite;animation-delay:var(--d,0s)}
-@keyframes seq{0%{opacity:0;transform:translateY(-6px)}6%{opacity:1;transform:none}80%{opacity:1}88%,100%{opacity:0}}
+@keyframes seq{0%{opacity:0;transform:translateY(-6px)}6%{opacity:1;transform:none}88%{opacity:1}88.01%,100%{opacity:0}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes pulse{0%,18%,100%{transform:scale(1)}8%{transform:scale(1.45)}}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4s ease-out infinite}
-@keyframes draw{0%,8%{stroke-dashoffset:1}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes draw{0%,8%{stroke-dashoffset:1}40%,100%{stroke-dashoffset:0}}
 .fadein{opacity:0;animation:fadein 4s ease-out infinite}
-@keyframes fadein{0%,38%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@keyframes fadein{0%,38%{opacity:0}50%,100%{opacity:1}}
 .reveal{animation:reveal 4s ease-in-out infinite}
 @keyframes reveal{0%,6%{transform:translateX(0)}70%,100%{transform:translateX(90px)}}
 .spinslow{transform-box:view-box;transform-origin:50px 40px;animation:spin 8s linear infinite}
@@ -427,9 +427,9 @@ const IC={
  '=oringS':mv('a-drop',r(10,12,60,16,O))+r(10,32,60,16,P)+`<circle cx="40" cy="30" r="4.5" fill="#1c1410"/>`+ln(26,32,54,32),
  '=gasket':mv('a-drop',r(10,12,60,15,O))+r(10,27,60,5,'#e8c15a')+r(10,32,60,15,P)+ln(10,27,70,27,A,2.2)+ln(10,32,70,32,A,2.2),
  '=oringD':r(6,8,68,7,O)+r(6,45,68,7,O)+mv('a-pis',r(24,15,24,30,P)+`<circle cx="36" cy="17" r="3" fill="#1c1410"/><circle cx="36" cy="43" r="3" fill="#1c1410"/>`)+ln(6,15,74,15)+ln(6,45,74,45)+arr(52,70,30,true),
- '=oilseal':r(4,24,72,12,P)+mv('a-shaft',`<path d="M10,26 V34 M22,26 V34 M58,26 V34 M70,26 V34" stroke="#9fc0c8" stroke-width="1.5"/>`)+r(32,8,14,13,O)+r(32,39,14,13,O)+`<polygon points="34,21 44,21 39,24" fill="${O}"/><polygon points="34,39 44,39 39,36" fill="${O}"/>`+ln(30,24,48,24)+ln(30,36,48,36)+rot(66,30),
+ '=oilseal':r(4,24,72,12,P)+`<clipPath id="csO"><rect x="4" y="24" width="72" height="12"/></clipPath><g clip-path="url(#csO)">`+mv('a-shaft',`<path d="${[...Array(9)].map((_,i)=>`M${-8+i*12},26 V34`).join(' ')}" stroke="#9fc0c8" stroke-width="1.5"/>`)+'</g>'+r(32,8,14,13,O)+r(32,39,14,13,O)+`<polygon points="34,21 44,21 39,24" fill="${O}"/><polygon points="34,39 44,39 39,36" fill="${O}"/>`+ln(30,24,48,24)+ln(30,36,48,36)+rot(66,30),
  '=cyl':r(4,8,46,7,O)+r(4,45,46,7,O)+mv('a-pis',r(14,15,22,30,P)+r(36,25,40,10,P))+ln(4,15,50,15)+ln(4,45,50,45)+ln(50,25,76,25)+ln(50,35,76,35),
- '=slideB':r(22,10,36,9,O)+r(22,41,36,9,O)+r(4,19,62,22,P)+mv('a-shaft',`<path d="M10,21 V39 M60,21 V39" stroke="#9fc0c8" stroke-width="1.5"/>`)+ln(22,19,58,19)+ln(22,41,58,41)+rot(68,30),
+ '=slideB':r(22,10,36,9,O)+r(22,41,36,9,O)+r(4,19,62,22,P)+`<clipPath id="csB"><rect x="4" y="19" width="62" height="22"/></clipPath><g clip-path="url(#csB)">`+mv('a-shaft',`<path d="${[...Array(8)].map((_,i)=>`M${-8+i*12},21 V39`).join(' ')}" stroke="#9fc0c8" stroke-width="1.5"/>`)+'</g>'+ln(22,19,58,19)+ln(22,41,58,41)+rot(68,30),
  '=guide':r(6,40,68,12,O)+mv('a-slide',r(24,22,30,18,P)+ln(24,40,54,40))+arr(18,62,12,true),
  '=gauge':r(10,30,22,18,P)+r(36,22,34,26,P)+ln(10,30,32,30)+ln(36,22,70,22)+mv('a-tw',`<path d="M42,14 L48,8 M50,16 L58,8 M60,16 L66,10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`),
  '=gear':mv('a-spin',`<circle cx="28" cy="30" r="15" fill="${P}" stroke="${P}" stroke-width="7" stroke-dasharray="4.2 3.6"/>`)+mv('a-spinr',`<circle cx="56" cy="30" r="10" fill="${O}" stroke="${O}" stroke-width="7" stroke-dasharray="4 3.4"/>`)+`<path class="al" pathLength="1" d="M44,24 Q47,30 44,36" stroke="${A}" stroke-width="3" fill="none"/>`
