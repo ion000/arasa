@@ -14,6 +14,6 @@
 
 <https://vizmock.com/arasa/> で公開しています（Cloudflare Workers、Worker「arasa」）。`main` にプッシュすると、Cloudflare が `build.sh` を動かして自動で公開します。
 
-- `build.sh` は、`index.html` に題名・canonical・OGP・構造化データと下のリンクを足した写しを `dist/arasa/index.html` に置きます（`tools/add-arasa.js`）。`index.html` そのものは変えません。
+- `build.sh` は、`index.html` に題名・canonical・OGP・構造化データを足した写しを `dist/arasa/index.html` に置きます（`tools/add-arasa.js`）。`index.html` そのものは変えません。
 - `vizmock.com/arasa*` だけがこの Worker に届きます（ダッシュボードで設定したルート）。ほかの URL は入り口の Worker「vizmock」（`ion000/vizmock`）が答えます。
 - `404.html` は、`ion000/vizmock` の `public/404.html` の写しです。

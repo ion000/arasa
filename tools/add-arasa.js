@@ -4,7 +4,7 @@
    build.sh から呼ぶ：node tools/add-arasa.js index.html dist/arasa/index.html
    index.html は変えず、公開する写しにだけ次を足す：
    - canonical・description・OGP・構造化データ（vizmock.com/arasa/ として検索や SNS に出すため）
-   - いちばん下に、vizmock のトップへ戻るリンク */
+   お問い合わせ・vizmock トップへのリンクは index.html のフッターにある */
 const fs = require('fs');
 const [src, out] = process.argv.slice(2);
 let s = fs.readFileSync(src, 'utf8');
@@ -32,6 +32,5 @@ if (!/<title>[^<]*<\/title>/.test(s) || !s.includes('</head>') || !s.includes('<
 s = s.replace(/<title>[^<]*<\/title>/, `<title>${TITLE}</title>`);
 s = s.replace(/<meta name="description"[^>]*>\n?/g, '').replace(/<link rel="canonical"[^>]*>\n?/g, '');
 s = s.replace('</head>', head + '\n</head>');
-s = s.replace(/<\/body>(?![\s\S]*<\/body>)/, '<p style="margin:28px 0 36px;text-align:center;font-size:14px"><a href="/" style="color:inherit">vizmock のトップへ</a>　<a href="/contact/?site=arasa" style="color:inherit">お問い合わせ</a></p>\n</body>');
 fs.writeFileSync(out, s);
 console.log('arasa →', out);
