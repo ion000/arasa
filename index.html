@@ -85,6 +85,10 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 .ans button{background:none;border:1px solid #3d6b7a;color:#bcd6dd;border-radius:999px;padding:4px 14px;min-height:36px;cursor:pointer}
 .qn{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:16px;vertical-align:3px}
 .opt.sel{border-color:var(--acc);background:#1d4c5b}
+@media(min-width:901px){.res{position:sticky;top:64px;min-height:0!important}}
+.qb+.qb{margin-top:22px;padding-top:18px;border-top:1px solid #1f4b59}
+.qb.past .opt:not(.sel){opacity:.6}
+.qb.past .opt:not(.sel):hover{opacity:1}
 .q{font:700 clamp(20px,2.4vw,24px)/1.35 "Zen Kaku Gothic New",sans-serif;color:#fff;margin:0 0 14px}
 .opts{display:grid;gap:10px}
 .opt{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:#13414f;border:2px solid transparent;border-radius:12px;padding:12px 16px;cursor:pointer;min-height:56px;color:#fff}
@@ -131,9 +135,7 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 <p class="lead">面の使い方を3つ答えるだけで、図面に書く Ra の目安が出ます。図のオレンジの線が、粗さを指定する面です。迷ったら「必要な所だけ細かく、それ以外は粗く」が基本です。</p>
 <div class="tool">
 <div class="panel">
-<div class="crumb" id="crumb"></div>
-<p class="q" id="q"></p>
-<div class="opts" id="opts"></div>
+<div id="flow"></div>
 <button class="restart" id="restart">最初からやり直す</button>
 </div>
 <div class="res" id="res"><div class="empty"><div><b style="font-size:20px;color:#14232a">左の質問に答えてください</b><br>または下の「用途から探す」から選べます</div></div></div>
@@ -450,13 +452,14 @@ let path=['q1'];
 const fmt=v=>String(v);
 let fin=null;
 function ask(){
-  const k=path[path.length-1],q=Q[k];
-  $('crumb').innerHTML=path.slice(0,-1).map((p,j)=>{const qq=Q[p],o=qq.o.find(o=>o[2]===path[j+1]);return `<div class="done"><small>Q${j+1}　${qq.q}</small><div class="ans">${svgI(o[2],56)}<b>${o[0]}</b><button data-back="${j}">変更</button></div></div>`}).join('');
-  $('q').innerHTML=`<span class="qn">Q${path.length}</span>${q.q}`;
-  $('opts').innerHTML=q.o.map(o=>`<button class="opt${o[2]===fin?' sel':''}" data-go="${o[2]}">${svgI(o[2])}<b>${o[0]}</b><small>${o[1]}</small><i>${o[2]===fin?'✓':'→'}</i></button>`).join('');
+  $('flow').innerHTML=path.map((k,j)=>{const q=Q[k],sel=j<path.length-1?path[j+1]:fin,last=j===path.length-1;
+    return `<div class="qb${last?'':' past'}"><p class="q"><span class="qn">Q${j+1}</span>${q.q}</p><div class="opts">${q.o.map(o=>`<button class="opt${o[2]===sel?' sel':''}" data-lv="${j}" data-go="${o[2]}">${svgI(o[2])}<b>${o[0]}</b><small>${o[1]}</small><i>${o[2]===sel?'✓':'→'}</i></button>`).join('')}</div></div>`}).join('');
 }
-$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g[0]==='='){show(g.slice(1));return}fin=null;path.push(g);ask()});
-$('crumb').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b)return;path=path.slice(0,+b.dataset.back+1);fin=null;ask()});
+$('flow').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go,lv=+b.dataset.lv;
+  path=path.slice(0,lv+1);
+  if(g[0]==='='){show(g.slice(1));return}
+  fin=null;path.push(g);ask();
+  const qs=$('flow').querySelectorAll('.qb');qs[qs.length-1].scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('restart').addEventListener('click',()=>{path=['q1'];fin=null;ask()});
 
 function symbol(u){
