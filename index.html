@@ -61,6 +61,8 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 .reveal{animation:reveal 4s ease-in-out infinite}
 @keyframes reveal{0%,6%{transform:translateX(0)}70%,100%{transform:translateX(90px)}}
 .spinslow{transform-box:view-box;transform-origin:50px 40px;animation:spin 8s linear infinite}
+/* 図面への記載方法ページは動かさない */
+#vDraw *{animation:none!important}#vDraw .seq,#vDraw .fadein{opacity:1}#vDraw .draw{stroke-dasharray:none}#vDraw .reveal{display:none}
 @media (prefers-reduced-motion:reduce){.al,.draw{stroke-dasharray:none!important}.seq,.fadein{opacity:1!important}.reveal{display:none}}
 </style>
 </head>
