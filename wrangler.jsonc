@@ -1,0 +1,13 @@
+// Cloudflare Workers（静的アセット）で vizmock.com/arasa/ を公開する設定。
+// 公開するファイルは build.sh で dist に並べる（README.md などは公開しない）。
+// vizmock.com/arasa* は、Cloudflare のダッシュボードで設定したルートでこの Worker に届く。
+{
+  "name": "arasa",
+  "compatibility_date": "2026-11-01",
+  "build": { "command": "sh build.sh" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
