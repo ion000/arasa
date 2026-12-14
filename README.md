@@ -17,3 +17,4 @@
 - `build.sh` は、`index.html` に題名・canonical・OGP・構造化データを足した写しを `dist/arasa/index.html` に置きます（`tools/add-arasa.js`）。`index.html` そのものは変えません。
 - `vizmock.com/arasa*` だけがこの Worker に届きます（ダッシュボードで設定したルート）。ほかの URL は入り口の Worker「vizmock」（`ion000/vizmock`）が答えます。
 - `404.html` は、`ion000/vizmock` の `public/404.html` の写しです。
+- `og.jpg` は SNS で共有したときの画像（1200×630）です。`python3 tools/gen-og.py` で作ります（Chrome のヘッドレスと macOS の sips を使います）。題名や説明を変えたら作り直します。

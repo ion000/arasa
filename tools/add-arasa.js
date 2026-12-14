@@ -22,7 +22,7 @@ const head = [
   `<meta property="og:title" content="${esc(TITLE)}">`,
   `<meta property="og:description" content="${esc(DESC)}">`,
   `<meta property="og:url" content="${URL}">`,
-  `<meta property="og:image" content="https://vizmock.com/og.jpg">`,
+  `<meta property="og:image" content="${URL}og.jpg">`,
   `<meta property="og:locale" content="ja_JP">`,
   `<meta name="twitter:card" content="summary_large_image">`,
   `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
