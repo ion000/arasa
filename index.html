@@ -147,10 +147,13 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 .nav{background:#08222c;position:sticky;top:0;z-index:5}
 .nav .wrap{display:flex;gap:4px;align-items:center;min-height:52px;overflow-x:auto}
 .nav b{color:#fff;font:900 16px "Zen Kaku Gothic New",sans-serif;margin-right:14px;white-space:nowrap}
+.nav b{flex:none}.nav a{flex:none}
+.nav b .vz span{color:#8fb3ff}.nav b .gsep{margin:0 .45em;opacity:.6;font-weight:700}
 .nav a{color:#bcd6dd;text-decoration:none;padding:12px 14px;border-radius:8px;white-space:nowrap;font-weight:700;font-size:15px}
 .nav a.on{color:#fff;background:#13414f;box-shadow:inset 0 -3px 0 var(--acc)}
+@media(max-width:600px){.nav .wrap{flex-wrap:wrap;gap:0 2px}.nav b{flex-basis:100%;padding-top:10px}.nav a{padding:10px 8px;font-size:14px}}
 </style>
-<nav class="nav"><div class="wrap"><b>表面粗さの決め方</b><a href="#" id="nMain" class="on">粗さを決める</a><a href="#process" id="nProc">加工方法</a><a href="#drawing" id="nDraw">図面への記載方法</a></div></nav>
+<nav class="nav"><div class="wrap"><b><span class="vz">viz<span>mock</span></span><span class="gsep">/</span>表面粗さの決め方</b><a href="#" id="nMain" class="on">粗さを決める</a><a href="#process" id="nProc">加工方法</a><a href="#drawing" id="nDraw">図面への記載方法</a></div></nav>
 <div id="vMain">
 <header class="hero">
 <div class="wrap">
