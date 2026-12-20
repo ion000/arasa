@@ -8,7 +8,7 @@
 
 `index.html` 1ファイルで動作します。
 
-© 2026 Kazuki Suzawa
+© 2026 vizmock
 
 ## 公開
 

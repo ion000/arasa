@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 表面粗さNAVI  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 表面粗さNAVI  © 2026 vizmock. All rights reserved. */
 /* index.html を、vizmock.com/arasa/ で公開するために整える。
    build.sh から呼ぶ：node tools/add-arasa.js index.html dist/arasa/index.html
    index.html は変えず、公開する写しにだけ次を足す：

@@ -1,4 +1,4 @@
-# 表面粗さNAVI  © 2026 Kazuki Suzawa. All rights reserved.
+# 表面粗さNAVI  © 2026 vizmock. All rights reserved.
 # SNS で共有したときの画像（OGP 画像、1200×630）を、Chrome（ヘッドレス）で作る。macOS 用（JPEG にするのに sips を使う）。
 # 出力：og.jpg（build.sh が dist/arasa/og.jpg に置く）。幾何公差ビジュアル図鑑の画像と同じ形で、色とアイコンだけ変える。
 # 使い方：python3 tools/gen-og.py   （Chrome の場所が違うときは環境変数 CHROME で渡す）
