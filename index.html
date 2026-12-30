@@ -166,7 +166,7 @@ section h2{font-size:clamp(26px,3.4vw,36px)}
 <div id="flow"></div>
 <button class="restart" id="restart">最初からやり直す</button>
 </div>
-<div class="res" id="res"><div class="empty"><div><b style="font-size:20px;color:#14232a">左の質問に答えてください</b><br>または下の「用途から探す」から選べます</div></div></div>
+<div class="res" id="res"><div class="empty"><div><b style="font-size:20px;color:#14232a">質問に答えてください</b><br>または下の「用途から探す」から選べます</div></div></div>
 </div>
 </div>
 </header>
@@ -424,7 +424,7 @@ footer a{color:light-dark(#0b57d0,#8ab4f8)}
 <h2>古い図面の読み方</h2>
 <p class="sub">同じ「Ra 1.6 程度」でも、年代で書き方が違います（対応は目安）。</p>
 <div class="c3">
-<div class="sc"><svg data-s="old1" viewBox="0 0 220 120"></svg><h3>三角記号（〜1982年ごろ）</h3><p>▽ の数で仕上げの程度を表す旧記号。▽▽▽ がおおむね Ra 1.6 前後。</p></div>
+<div class="sc"><svg data-s="old1" viewBox="0 0 220 120"></svg><h3>三角記号（〜1994年）</h3><p>▽ の数で仕上げの程度を表す旧記号。1994年の JIS 改正で廃止されました。▽▽▽ がおおむね Ra 1.6 前後。</p></div>
 <div class="sc"><svg data-s="old2" viewBox="0 0 220 120"></svg><h3>数字だけ（1982〜2003年）</h3><p>記号の上に数字だけを書いた形。数字は Ra を意味していました。</p></div>
 <div class="sc"><svg data-s="rem" viewBox="0 0 220 120"></svg><h3>現行（2003年〜）</h3><p>「Ra 1.6」とパラメータ名を書く。新しく描く図面はこの形で。</p></div>
 </div>
@@ -455,8 +455,8 @@ const $=id=>document.getElementById(id);
 /* 粗さの段階 */
 const G=[
 {ra:.1,st:['削る','研削','ラップ'],proc:'ラッピング・超仕上げ',use:'ゲージ、精密な転動面',c:5,old:'▽▽▽▽',n:'N3'},
-{ra:.2,st:['削る','研削','ホーニング'],proc:'ホーニング・精密研削',use:'シリンダ内面、精密しゅう動',c:5,old:'▽▽▽▽',n:'N4'},
-{ra:.4,st:['削る','研削','精密研削'],proc:'精密研削',use:'Oリング運動面、オイルシール',c:4,old:'▽▽▽',n:'N5'},
+{ra:.2,st:['削る','研削','ホーニング'],proc:'ホーニング・精密研削',use:'シリンダ内面、オイルシールの軸',c:5,old:'▽▽▽▽',n:'N4'},
+{ra:.4,st:['削る','研削','精密研削'],proc:'精密研削',use:'Oリング運動面、精密な軸',c:4,old:'▽▽▽',n:'N5'},
 {ra:.8,st:['削る','研削'],proc:'研削',use:'すべり軸受、軸受をはめる軸',c:4,old:'▽▽▽',n:'N6'},
 {ra:1.6,st:['削る','仕上げ削り'],proc:'精密旋削・フライス・研削',use:'はめあい、Oリング固定面',c:3,old:'▽▽▽',n:'N7'},
 {ra:3.2,st:['削る（仕上げ）'],proc:'旋削・フライス（仕上げ）',use:'位置決め面、ガスケット面',c:2,old:'▽▽',n:'N8'},
@@ -502,7 +502,7 @@ const U={
  bearing:{t:'転がり軸受（ベアリング）をはめる軸・穴',ra:.8,lo:.8,hi:1.6,cat:'はめあい',why:'軸受の内輪・外輪がしっかり座るように、軸は Ra 0.8 前後、ハウジング穴は Ra 1.6 前後が一般的。',tip:'軸受メーカーのカタログに、精度等級ごとの推奨粗さが載っています。'},
  oringS:{t:'Oリングが当たる面（固定用）',ra:1.6,lo:.8,hi:1.6,cat:'シール（固定）',why:'面が動かないので、Oリングがなじめば漏れない。圧力が脈動する場合は Ra 0.8 に下げる。',tip:'溝の側面と底面は当たり面より粗くてよい（Ra 3.2 程度）とされることが多いです。'},
  oringD:{t:'Oリングが当たる面（運動用）',ra:.4,lo:.1,hi:.4,cat:'シール（運動）',why:'こすれ続けるので、粗いとOリングが削れて漏れる。逆に鏡面すぎると油が保持されず摩耗することもある。',tip:'ピストンロッドやシリンダ内面は、研削・ホーニングなどの仕上げが必要です。'},
- oilseal:{t:'オイルシールのリップが当たる軸',ra:.4,lo:.2,hi:.63,cat:'シール（運動）',why:'回転する軸にリップが触れ続ける。粗いとリップが摩耗し、細かすぎても油膜が切れて焼き付く。',tip:'リード（らせん状の加工目）があると油を送り出して漏れることがあります。プランジ研削で仕上げるのが一般的です。'},
+ oilseal:{t:'オイルシールのリップが当たる軸',ra:.2,lo:.1,hi:.32,g:{st:['削る','研削','精密研削'],proc:'精密研削（プランジ研削）',c:4},cat:'シール（運動）',why:'回転する軸にリップが触れ続ける。粗いとリップが摩耗し、細かすぎても油膜が切れて焼き付く。JIS B 2402-1 では Ra 0.1〜0.32（Rz 0.8〜2.5）。',tip:'リード（らせん状の加工目）があると油を送り出して漏れることがあります。プランジ研削で仕上げるのが一般的です。'},
  slideB:{t:'すべり軸受（ブッシュ）と回る軸',ra:.8,lo:.4,hi:.8,cat:'動く面',why:'油膜を挟んで回るため、凹凸が油膜より大きいと金属どうしが接触して摩耗する。',tip:'相手のブッシュより軸の方を硬く・なめらかにするのが基本です。'},
  guide:{t:'しゅう動面（ガイド・スライド）',ra:.8,lo:.4,hi:1.6,cat:'動く面',why:'すべりながら動く面。なめらかなほど摩擦と摩耗が減るが、潤滑油を保持できる程度の凹凸は必要。',tip:'リニアガイドなど既製品を使う場合は、取付面の推奨粗さに従います。'},
  gear:{t:'歯車の歯面',ra:1.6,lo:.8,hi:3.2,cat:'動く面',why:'歯がかみ合ってすべる・転がる面。一般的なホブ切りは Ra 1.6〜3.2、静かさや強度が必要なら研削で 0.8。',tip:'歯車の精度等級とセットで指定します。'},
@@ -575,7 +575,7 @@ function symbol(u){
 }
 function show(key){
   const u=U[key];if(!u)return;
-  const g=G[gi(u.ra)]||{proc:'鋳造・鍛造のまま',c:0};
+  const g=Object.assign({},G[gi(u.ra)]||{proc:'鋳造・鍛造のまま',c:0},u.g);
   const cost=costH(g);
   $('res').innerHTML=`<div class="hd">${svgI('='+key,104)}<div><div class="k">${u.cat}</div><h3>${u.t}</h3><small style="color:#55666d">オレンジ線の面</small></div></div>
   <div class="big"><b>Ra ${u.ra}</b><span>µm</span><span class="rng">目安 Ra ${u.lo}〜${u.hi}</span></div>
@@ -658,8 +658,10 @@ function jump(k){const c=$('p-'+k);if(!c)return;c.scrollIntoView({block:'center'
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const h='#process-'+b.dataset.p;if(location.hash===h)jump(b.dataset.p);else location.hash=h});
 /* 換算表 */
 const AL=[{ra:.025,n:'N1',old:'▽▽▽▽'},{ra:.05,n:'N2',old:'▽▽▽▽'},...G];
+/* Ra（µin）は、N 等級とセットで使われる呼び値（ISO 1302 の表）。単純な換算値ではない */
+const UIN={N1:1,N2:2,N3:4,N4:8,N5:16,N6:32,N7:63,N8:125,N9:250,N10:500,N11:1000,N12:2000};
 const RZ2={.025:.1,.05:.2,...RZ};
-$('tb').innerHTML=AL.map(g=>`<tr data-ra="${g.ra}"><td>${g.ra}</td><td>${RZ2[g.ra]}</td><td>${g.old}</td><td>${g.n}</td><td>${Math.round(g.ra*39.37)}</td></tr>`).join('');
+$('tb').innerHTML=AL.map(g=>`<tr data-ra="${g.ra}"><td>${g.ra}</td><td>${RZ2[g.ra]}</td><td>${g.old}</td><td>${g.n}</td><td>${UIN[g.n]}</td></tr>`).join('');
 /* ---------- 図面への記載方法 ---------- */
 function SYM(o){
   /* V の先端を(0,0)とする表面性状の記号。s=短い脚の高さ */
@@ -733,11 +735,11 @@ const tag=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="11" fill="#ff5a36"/><text x="
  /* 面に直接：はめあい部の上面 */
  const tag=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="11" fill="#ff5a36"/><text x="${x}" y="${y+5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`;
  const sq=(i,x)=>`<g class="seq" style="--d:${i*1.1}s">${x}</g>`;
- g+=sq(0,SYM({x:400,y:90,s:30,t:'rem',a:'Ra 0.8'})+tag(372,58,'1'));
+ g+=sq(0,SYM({x:400,y:90,s:30,t:'rem',a:'Ra 0.8'})+tag(372,58,'1')+tag(522,42,'3'));
  /* 引出線：小径部 */
- g+=sq(1,`<path d="M190,120 L220,80 H262" fill="none" stroke="${k}" stroke-width="1.4"/><path d="M190,120 l1,-12 l8,6z" fill="${k}"/>`+SYM({x:262,y:80,s:30,t:'rem',a:'Ra 1.6',d:'⊥'})+tag(174,96,'2'));
+ g+=sq(1,`<path d="M190,120 L220,80 H262" fill="none" stroke="${k}" stroke-width="1.4"/><path d="M190,120 l1,-12 l8,6z" fill="${k}"/>`+SYM({x:262,y:80,s:30,t:'rem',a:'Ra 1.6',d:'⊥'})+tag(174,96,'1'));
  /* 寸法補助線の上：左端面 */
- g+=sq(2,`<line x1="70" y1="114" x2="70" y2="20" stroke="${k}" stroke-width="1"/>`+SYM({x:70,y:78,s:24,t:'rem',a:'Ra 3.2',r:-90,len:64})+tag(84,24,'3'));
+ g+=sq(2,`<line x1="70" y1="114" x2="70" y2="20" stroke="${k}" stroke-width="1"/>`+SYM({x:70,y:78,s:24,t:'rem',a:'Ra 3.2',r:-90,len:64})+tag(84,24,'2'));
  /* 一括指示 */
  g+=sq(3,`<rect x="440" y="318" width="260" height="50" fill="none" stroke="#9fb4bb" stroke-dasharray="4 4"/>`+SYM({x:468,y:360,s:22,t:'rem',a:'Ra 6.3',len:66})+`<text x="572" y="344" font-size="28" fill="${k}">(</text>`+SYM({x:600,y:356,s:16,t:'basic'})+`<text x="640" y="344" font-size="28" fill="${k}">)</text>`+tag(426,310,'4'));
  g+=`<text x="40" y="350" font-size="16" fill="#55666d" font-family="Noto Sans JP,sans-serif">表題欄の近く：指示のない面はすべて Ra 6.3</text>`;
